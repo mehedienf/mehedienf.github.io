@@ -1,11 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { portfolioData } from "../data/portfolio";
 
 type ProjectType = (typeof portfolioData.projects)[number];
+
+const PROJECTS_PER_PAGE = 3;
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<ProjectType | null>(
@@ -14,6 +16,51 @@ export default function Projects() {
   const [activeImageIndex, setActiveImageIndex] = useState<number>(0);
   const [lightboxOpen, setLightboxOpen] = useState<boolean>(false);
   const [mounted, setMounted] = useState<boolean>(false);
+  const [activeCategory, setActiveCategory] = useState<string>("All");
+  const [currentPage, setCurrentPage] = useState<number>(1);
+
+  const categories = useMemo(() => {
+    const unique = new Set<string>();
+    portfolioData.projects.forEach((p) => {
+      const cat = "category" in p && p.category ? p.category : "Other";
+      unique.add(cat);
+    });
+    return ["All", ...Array.from(unique)];
+  }, []);
+
+  const filteredProjects = useMemo(() => {
+    if (activeCategory === "All") return portfolioData.projects;
+    return portfolioData.projects.filter((p) => {
+      const cat = "category" in p && p.category ? p.category : "Other";
+      return cat === activeCategory;
+    });
+  }, [activeCategory]);
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredProjects.length / PROJECTS_PER_PAGE),
+  );
+  const safePage = Math.min(currentPage, totalPages);
+  const startIndex = (safePage - 1) * PROJECTS_PER_PAGE;
+  const paginatedProjects = filteredProjects.slice(
+    startIndex,
+    startIndex + PROJECTS_PER_PAGE,
+  );
+
+  const handleCategoryChange = (category: string) => {
+    setActiveCategory(category);
+    setCurrentPage(1);
+  };
+
+  const handlePageChange = (page: number) => {
+    if (page < 1 || page > totalPages) return;
+    setCurrentPage(page);
+    const section = document.getElementById("project");
+    if (section) {
+      const top = section.getBoundingClientRect().top + window.scrollY - 30;
+      window.scrollTo({ top, behavior: "smooth" });
+    }
+  };
 
   useEffect(() => {
     setMounted(true);
@@ -72,11 +119,43 @@ export default function Projects() {
         <div className="section-divider"></div>
       </div>
 
+      {categories.length > 2 && (
+        <div
+          className="section-filter-tabs"
+          role="tablist"
+          aria-label="Filter projects by category"
+        >
+          {categories.map((category) => {
+            const count =
+              category === "All"
+                ? portfolioData.projects.length
+                : portfolioData.projects.filter((p) => {
+                    const cat =
+                      "category" in p && p.category ? p.category : "Other";
+                    return cat === category;
+                  }).length;
+            return (
+              <button
+                key={category}
+                type="button"
+                role="tab"
+                aria-selected={activeCategory === category}
+                className={`section-filter-tab ${activeCategory === category ? "active" : ""}`}
+                onClick={() => handleCategoryChange(category)}
+              >
+                <span>{category}</span>
+                <span className="tab-count">{count}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       <div className="project-list">
-        {portfolioData.projects.map((proj, index) => (
+        {paginatedProjects.map((proj, index) => (
           <div
             className="project-card"
-            key={index}
+            key={`${proj.title}-${index}`}
             onClick={() => setSelectedProject(proj)}
             role="button"
             tabIndex={0}
@@ -155,6 +234,52 @@ export default function Projects() {
           </div>
         ))}
       </div>
+
+      {totalPages > 1 && (
+        <nav
+          className="section-pagination"
+          aria-label="Projects pagination"
+        >
+          <span className="section-pagination-info">
+            Showing {startIndex + 1}–
+            {Math.min(startIndex + PROJECTS_PER_PAGE, filteredProjects.length)}{" "}
+            of {filteredProjects.length}
+          </span>
+          <div className="section-pagination-controls">
+            <button
+              type="button"
+              className="section-page-btn"
+              onClick={() => handlePageChange(safePage - 1)}
+              disabled={safePage === 1}
+              aria-label="Previous page"
+            >
+              <i className="bi bi-chevron-left"></i>
+              <span>Prev</span>
+            </button>
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+              <button
+                key={page}
+                type="button"
+                className={`section-page-btn section-page-num ${page === safePage ? "active" : ""}`}
+                onClick={() => handlePageChange(page)}
+                aria-current={page === safePage ? "page" : undefined}
+              >
+                {page}
+              </button>
+            ))}
+            <button
+              type="button"
+              className="section-page-btn"
+              onClick={() => handlePageChange(safePage + 1)}
+              disabled={safePage === totalPages}
+              aria-label="Next page"
+            >
+              <span>Next</span>
+              <i className="bi bi-chevron-right"></i>
+            </button>
+          </div>
+        </nav>
+      )}
 
       {/* Floating Project Details Modal / Window via React Portal to document.body */}
       {mounted &&

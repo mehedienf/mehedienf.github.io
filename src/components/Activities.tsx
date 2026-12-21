@@ -2,8 +2,17 @@
 import { useState } from "react";
 import { portfolioData } from "../data/portfolio";
 
+const INITIAL_VISIBLE = 3;
+
 export default function Activities() {
   const [expanded, setExpanded] = useState<{ [key: number]: boolean }>({});
+  const [showAll, setShowAll] = useState<boolean>(false);
+
+  const activitiesList = portfolioData.activities || [];
+  const visibleActivities = showAll
+    ? activitiesList
+    : activitiesList.slice(0, INITIAL_VISIBLE);
+  const hiddenCount = Math.max(0, activitiesList.length - INITIAL_VISIBLE);
 
   const toggleExpand = (idx: number) => {
     setExpanded((prev) => ({ ...prev, [idx]: !prev[idx] }));
@@ -22,8 +31,7 @@ export default function Activities() {
       </div>
 
       <div className="activities-timeline">
-        {portfolioData.activities &&
-          portfolioData.activities.map((act, idx) => {
+        {visibleActivities.map((act, idx) => {
             const isExpanded = !!expanded[idx];
             const hasDetails = act.description || (act.highlights && act.highlights.length > 0);
 
@@ -82,6 +90,7 @@ export default function Activities() {
                   {hasDetails && (
                     <div className="activity-toggle-container">
                       <button
+                        type="button"
                         onClick={() => toggleExpand(idx)}
                         className="activity-toggle-btn"
                       >
@@ -95,6 +104,23 @@ export default function Activities() {
             );
           })}
       </div>
+
+      {hiddenCount > 0 && (
+        <div className="section-show-more-wrap">
+          <button
+            type="button"
+            className="section-show-more-btn"
+            onClick={() => setShowAll((prev) => !prev)}
+          >
+            <span>
+              {showAll
+                ? "Show Less Activities"
+                : `Show ${hiddenCount} More Activit${hiddenCount > 1 ? "ies" : "y"}`}
+            </span>
+            <i className={`bi bi-chevron-${showAll ? "up" : "down"}`}></i>
+          </button>
+        </div>
+      )}
     </section>
   );
 }

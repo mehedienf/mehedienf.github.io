@@ -103,6 +103,7 @@ export const portfolioData = {
   projects: [
     {
       title: "RobopilotBD e-Commerce Website",
+      category: "Web App",
       logo: "/images/projects/robopilotbd/rpbd-icon.png",
       icon: "bi-robot",
       iconGradient:
@@ -147,6 +148,7 @@ export const portfolioData = {
     },
     {
       title: "Prantik - Disaster, Agriculture & Safety App",
+      category: "Mobile App",
       logo: "/images/projects/prantik/prantik-icon.png",
       icon: "bi-shield-shaded", // You can also use "bi-shield-plus" or "bi-umbrella-fill"
       iconGradient:
@@ -197,6 +199,7 @@ export const portfolioData = {
     },
     {
       title: "Portfolio Website",
+      category: "Web App",
       logo: "",
       icon: "bi-layers-fill",
       iconGradient:
