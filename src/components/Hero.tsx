@@ -25,15 +25,26 @@ export default function Hero() {
 
         {/* Action Buttons */}
         <div className="hero-actions">
+          {portfolioData.hero.resumeLink &&
+            portfolioData.hero.resumeLink !== "#" && (
+              <a
+                href={portfolioData.hero.resumeLink}
+                download
+                className="hero-btn hero-btn-primary"
+              >
+                <i className="bi bi-download"></i>
+                <span>Download Resume</span>
+              </a>
+            )}
           <a
-            href={portfolioData.hero.resumeLink}
-            download
-            className="hero-btn hero-btn-primary"
+            href="#project"
+            className={`hero-btn ${
+              portfolioData.hero.resumeLink &&
+              portfolioData.hero.resumeLink !== "#"
+                ? "hero-btn-secondary"
+                : "hero-btn-primary"
+            }`}
           >
-            <i className="bi bi-download"></i>
-            <span>Download Resume</span>
-          </a>
-          <a href="#project" className="hero-btn hero-btn-secondary">
             <i className="bi bi-grid-1x2"></i>
             <span>Explore Projects</span>
           </a>

@@ -7,9 +7,9 @@
   --secondary-color: #ffffff;
   --accent-color: #554acc;
   --font-large: 3rem;
-  --font-family: "Exo", "Exo 2", system-ui, -apple-system, sans-serif;
-  --heading-font-family: "Exo", "Exo 2", system-ui, -apple-system, sans-serif;
-  --nav-font-family: "Exo", "Exo 2", system-ui, -apple-system, sans-serif;
+  --font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --heading-font-family: "Exo 2", "Plus Jakarta Sans", system-ui, sans-serif;
+  --nav-font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 }
 
 html {
@@ -832,25 +832,28 @@ h2.section-badge i,
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 32px;
+  gap: 28px;
   width: 100%;
   box-sizing: border-box;
   background: transparent !important;
-  border: none !important;
-  border-radius: 0;
-  padding: 12px 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.9) !important;
+  border-radius: 20px;
+  padding: 20px 24px;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  box-shadow: none !important;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 20px rgba(11, 12, 16, 0.025) !important;
+  transition:
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
   cursor: pointer;
 }
 
 .project-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   background: transparent !important;
-  box-shadow: none !important;
-  border-color: transparent !important;
+  box-shadow: 0 8px 28px rgba(85, 74, 204, 0.08) !important;
+  border-color: rgba(255, 255, 255, 1) !important;
 }
 
 .project-card:hover .project-card-logo {
@@ -2503,13 +2506,13 @@ h2.section-badge i,
 }
 
 .contact-action-card {
-  background: transparent !important;
-  border: none !important;
-  border-radius: 0;
-  padding: 0;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  box-shadow: none !important;
+  background: rgba(255, 255, 255, 0.56) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.92) !important;
+  border-radius: 22px;
+  padding: 2rem 2.25rem;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  box-shadow: 0 6px 26px rgba(11, 12, 16, 0.035) !important;
   text-align: left;
   width: 100%;
   box-sizing: border-box;
@@ -2917,7 +2920,7 @@ footer p {
   }
 
   .sticky-nav-pill.active .sticky-nav-pill-icon {
-    color: #3dfd12;
+    color: #a5b4fc;
   }
 
   .nav-connector {
@@ -2930,7 +2933,7 @@ footer p {
     flex-direction: column;
     align-items: stretch;
     gap: 18px;
-    padding: 10px 0;
+    padding: 18px;
   }
 
   .project-logo-custom-box,
@@ -3134,4 +3137,90 @@ footer p {
     padding: 6px 11px;
     font-size: 0.8rem;
   }
+
+  .contact-action-card {
+    padding: 1.5rem 1.25rem;
+  }
+}
+
+/* ==========================================================================
+   Design Polish: Project Meta, Tech Pills, Experience Current Badge
+   ========================================================================== */
+
+.header-capsule.header-scrolled {
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 12px 34px rgba(11, 12, 16, 0.08),
+    0 1px 4px rgba(11, 12, 16, 0.04);
+}
+
+.project-card-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.project-card-category-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(85, 74, 204, 0.1);
+  color: var(--accent-color);
+  border: 1px solid rgba(85, 74, 204, 0.2);
+  flex-shrink: 0;
+}
+
+.project-card-tech-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0.65rem 0 1rem;
+}
+
+.project-card-tech-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  background: rgba(11, 12, 16, 0.045);
+  border: 1px solid rgba(11, 12, 16, 0.08);
+  color: rgba(11, 12, 16, 0.78);
+}
+
+.project-card-tech-pill.project-card-tech-more {
+  background: rgba(85, 74, 204, 0.08);
+  border-color: rgba(85, 74, 204, 0.2);
+  color: var(--accent-color);
+  font-weight: 700;
+}
+
+.experience-current-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  background: rgba(16, 185, 129, 0.12);
+  color: #047857;
+  border: 1px solid rgba(16, 185, 129, 0.28);
+}
+
+.experience-current-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
 }

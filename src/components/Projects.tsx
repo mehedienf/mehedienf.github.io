@@ -1,13 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { portfolioData } from "../data/portfolio";
 
 type ProjectType = (typeof portfolioData.projects)[number];
 
 const PROJECTS_PER_PAGE = 3;
+const emptySubscribe = () => () => {};
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<ProjectType | null>(
@@ -15,9 +16,19 @@ export default function Projects() {
   );
   const [activeImageIndex, setActiveImageIndex] = useState<number>(0);
   const [lightboxOpen, setLightboxOpen] = useState<boolean>(false);
-  const [mounted, setMounted] = useState<boolean>(false);
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
   const [activeCategory, setActiveCategory] = useState<string>("All");
   const [currentPage, setCurrentPage] = useState<number>(1);
+
+  const openProjectModal = (proj: ProjectType) => {
+    setActiveImageIndex(0);
+    setLightboxOpen(false);
+    setSelectedProject(proj);
+  };
 
   const categories = useMemo(() => {
     const unique = new Set<string>();
@@ -62,16 +73,6 @@ export default function Projects() {
     }
   };
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  // Reset active image index whenever a new project is selected
-  useEffect(() => {
-    setActiveImageIndex(0);
-    setLightboxOpen(false);
-  }, [selectedProject]);
-
   // Close modal or lightbox on Escape key and prevent background scroll
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -110,11 +111,11 @@ export default function Projects() {
     <section id="project" className="project content">
       <div className="section-header">
         <h2 className="section-badge">
-          <i className="bi bi-grid-1x2"></i> Projects || Portfolio
+          <i className="bi bi-grid-1x2"></i> Featured Projects
         </h2>
         <p className="section-subtitle">
-          A showcase of full-stack web applications, interactive interfaces, and
-          modern UI solutions.
+          A showcase of full-stack web applications, mobile apps, and modern UI
+          solutions.
         </p>
         <div className="section-divider"></div>
       </div>
@@ -156,13 +157,13 @@ export default function Projects() {
           <div
             className="project-card"
             key={`${proj.title}-${index}`}
-            onClick={() => setSelectedProject(proj)}
+            onClick={() => openProjectModal(proj)}
             role="button"
             tabIndex={0}
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") {
                 e.preventDefault();
-                setSelectedProject(proj);
+                openProjectModal(proj);
               }
             }}
           >
@@ -187,14 +188,37 @@ export default function Projects() {
                   }}
                 >
                   <i className={`bi ${proj.icon || "bi-app-indicator"}`}></i>
-                  <span className="project-logo-hint">Custom Icon</span>
                 </div>
               )}
             </div>
 
             <div className="project-card-info">
-              <h3 className="project-card-title">{proj.title}</h3>
+              <div className="project-card-top-row">
+                <h3 className="project-card-title">{proj.title}</h3>
+                {"category" in proj && proj.category && (
+                  <span className="project-card-category-pill">
+                    {proj.category}
+                  </span>
+                )}
+              </div>
               <p className="project-card-desc">{proj.description}</p>
+
+              {"technologies" in proj &&
+                proj.technologies &&
+                proj.technologies.length > 0 && (
+                  <div className="project-card-tech-row">
+                    {proj.technologies.slice(0, 4).map((tech, tIdx) => (
+                      <span key={tIdx} className="project-card-tech-pill">
+                        {tech}
+                      </span>
+                    ))}
+                    {proj.technologies.length > 4 && (
+                      <span className="project-card-tech-pill project-card-tech-more">
+                        +{proj.technologies.length - 4}
+                      </span>
+                    )}
+                  </div>
+                )}
 
               <div className="project-card-actions">
                 {proj.view && proj.view !== "#" && (
@@ -224,7 +248,7 @@ export default function Projects() {
                   className="project-btn project-btn-details"
                   onClick={(e) => {
                     e.stopPropagation();
-                    setSelectedProject(proj);
+                    openProjectModal(proj);
                   }}
                 >
                   <i className="bi bi-info-circle"></i> Details

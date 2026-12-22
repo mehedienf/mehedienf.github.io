@@ -57,6 +57,12 @@ export default function Experience() {
                     <div>
                       <div className="experience-role-row">
                         <h3 className="experience-role">{exp.role}</h3>
+                        {"isCurrent" in exp && exp.isCurrent && (
+                          <span className="experience-current-badge">
+                            <span className="experience-current-dot"></span>
+                            Current
+                          </span>
+                        )}
                       </div>
                       <div className="experience-company-meta">
                         <span className="experience-company">

@@ -5,7 +5,7 @@ export default function Contact() {
     <section id="contact" className="contact content">
       <div className="section-header">
         <h2 className="section-badge">
-          <i className="bi bi-chat-left-text"></i> Connect || Contact
+          <i className="bi bi-chat-left-text"></i> Get in Touch
         </h2>
         <p className="section-subtitle">
           Have an exciting project, freelance opportunity, or just want to say
@@ -57,15 +57,18 @@ export default function Contact() {
           >
             <i className="bi bi-linkedin"></i>
           </a>
-          <a
-            href={portfolioData.contact.whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="WhatsApp"
-            title="WhatsApp"
-          >
-            <i className="bi bi-whatsapp"></i>
-          </a>
+          {portfolioData.contact.whatsapp &&
+            portfolioData.contact.whatsapp !== "#" && (
+              <a
+                href={portfolioData.contact.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                title="WhatsApp"
+              >
+                <i className="bi bi-whatsapp"></i>
+              </a>
+            )}
           <a
             href={portfolioData.contact.facebook}
             target="_blank"

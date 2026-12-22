@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Mehadi Anam Nerjhor | Portfolio",
-  description: "Portfolio of Mehadi Anam Nerjhor, a passionate developer.",
+  title: "Mehadi Anam Nerjhor | Full Stack Software Developer",
+  description:
+    "Portfolio of Mehadi Anam Nerjhor — Full Stack Software Developer specializing in Next.js, React, Flutter, and scalable cloud applications.",
 };
 
 export default function RootLayout({
@@ -21,7 +22,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@100..900&family=Exo:ital,wght@0,100..900;1,100..900&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Orbitron:wght@400..900&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@100..900&family=Exo+2:ital,wght@0,400..800;1,400..800&family=Orbitron:wght@500..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
           rel="stylesheet"
         />
         <link

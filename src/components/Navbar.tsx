@@ -12,36 +12,15 @@ export default function Navbar({
   onNavigate,
 }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isVisible, setIsVisible] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    let lastScrollY = window.scrollY;
-
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
-
       setIsScrolled(currentScrollY > 25);
-
-      // Always show navbar near the top of the page
-      if (currentScrollY <= 60) {
-        setIsVisible(true);
-      } else if (
-        currentScrollY > lastScrollY &&
-        currentScrollY - lastScrollY > 6
-      ) {
-        // Scrolling DOWN -> hide navbar & close mobile menu
-        setIsVisible(false);
+      if (currentScrollY > 60) {
         setMobileMenuOpen(false);
-      } else if (
-        currentScrollY < lastScrollY &&
-        lastScrollY - currentScrollY > 6
-      ) {
-        // Scrolling UP -> reveal navbar
-        setIsVisible(true);
       }
-
-      lastScrollY = currentScrollY;
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -77,7 +56,10 @@ export default function Navbar({
 
   return (
     <header className="header-wrapper">
-      <nav className="header-capsule" aria-label="Main navigation">
+      <nav
+        className={`header-capsule ${isScrolled ? "header-scrolled" : ""}`}
+        aria-label="Main navigation"
+      >
         {/* Desktop Nav Links */}
         <ul className="nav-links">
           {navItems.map((item) => {
