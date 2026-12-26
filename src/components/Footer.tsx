@@ -1,9 +1,15 @@
+import { portfolioData } from "../data/portfolio";
+
 export default function Footer() {
   return (
-    <div>
-      <footer style={{ textAlign: "center", padding: "20px" }}>
-        <p>&copy; {new Date().getFullYear()} Mehadi Anam Nerjhor. All rights reserved.</p>
-      </footer>
-    </div>
+    <footer className="site-footer">
+      <div className="wrap">
+        <p>
+          &copy; {new Date().getFullYear()} {portfolioData.hero.name}. All rights
+          reserved.
+        </p>
+        <a href="#home">Back to top</a>
+      </div>
+    </footer>
   );
 }

@@ -105,6 +105,9 @@ export const portfolioData = {
       title: "RobopilotBD e-Commerce Website",
       category: "Web App",
       logo: "/images/projects/robopilotbd/rpbd-icon.png",
+      // Card artwork: "browser" (1 wide shot), "phones" (3 tall shots) or "none"
+      showcase: "browser",
+      covers: ["/images/projects/robopilotbd/cover.webp"],
       icon: "bi-robot",
       iconGradient:
         "linear-gradient(135deg, rgba(6, 182, 212, 0.15), rgba(59, 130, 246, 0.25))",
@@ -150,6 +153,12 @@ export const portfolioData = {
       title: "Prantik - Disaster, Agriculture & Safety App",
       category: "Mobile App",
       logo: "/images/projects/prantik/prantik-icon.png",
+      showcase: "phones",
+      covers: [
+        "/images/projects/prantik/cover-4.webp",
+        "/images/projects/prantik/cover-0.webp",
+        "/images/projects/prantik/cover-8.webp",
+      ],
       icon: "bi-shield-shaded", // You can also use "bi-shield-plus" or "bi-umbrella-fill"
       iconGradient:
         "linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(234, 88, 12, 0.25))", // A green-orange gradient reflecting agriculture and emergency themes
@@ -197,48 +206,12 @@ export const portfolioData = {
       github: "", // Add GitHub repo link if it's public
       details: "#",
     },
-    {
-      title: "Portfolio Website",
-      category: "Web App",
-      logo: "",
-      icon: "bi-layers-fill",
-      iconGradient:
-        "linear-gradient(135deg, rgba(236, 72, 153, 0.15), rgba(139, 92, 246, 0.25))",
-      images: [
-        "/images/projects/portfolio-1.svg",
-        "/images/projects/portfolio-2.svg",
-      ],
-      description:
-        "A sleek portfolio designed with modern Next.js App Router, glassmorphism UI, interactive sticky navigation, and animations.",
-      myWork: [
-        "Conceptualized and developed unique glassmorphism visual identity with custom CSS.",
-        "Engineered reading-focus line scrollspy for responsive vertical and mobile sticky navbars.",
-        "Built interactive floating modal dialogs with multi-screenshot image carousels.",
-        "Configured static export pipeline optimized for high-speed cPanel deployment.",
-      ],
-      technologies: [
-        "Next.js 16",
-        "TypeScript",
-        "CSS3 / PostCSS",
-        "Webpack",
-        "Static Export",
-      ],
-      features: [
-        "Custom vertical & horizontal sticky sidebar navigation with real-time scrollspy.",
-        "Frosted glassmorphism aesthetic with high contrast and smooth responsiveness.",
-        "Interactive expandable sections for academic qualifications and activities.",
-        "Floating project detail modal with detailed tech stack and feature breakdown.",
-      ],
-      view: "#",
-      github: "https://github.com/mehedienf",
-      details: "#",
-    },
   ],
   experiences: [
     {
       role: "Campus Ambassador",
       company: "bdapps",
-      logo: "/images/companies/bdapps.svg",
+      logo: "/images/companies/bdapps.jpeg",
       location: "Patuakhali Science and Technology University",
       period: "2026 — Present",
       isCurrent: true,
@@ -258,8 +231,8 @@ export const portfolioData = {
 
     {
       role: "Founder & Software Engineer",
-      company: "OlivoSoft",
-      logo: "/images/companies/olivosoft.svg",
+      company: "Olivosoft",
+      logo: "/images/companies/olivosoft.png",
       location: "Bangladesh · Remote",
       period: "2026 — Present",
       isCurrent: true,

@@ -9,7 +9,6 @@ import Hero from "@/components/Hero";
 import Navbar from "@/components/Navbar";
 import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
-import StickyNav from "@/components/StickyNav";
 import { useEffect, useRef, useState } from "react";
 
 export default function Home() {
@@ -31,7 +30,7 @@ export default function Home() {
     const targetY =
       id === "home"
         ? 0
-        : element.getBoundingClientRect().top + window.scrollY - 30;
+        : element.getBoundingClientRect().top + window.scrollY;
 
     window.scrollTo({
       top: targetY,
@@ -158,35 +157,17 @@ export default function Home() {
   return (
     <>
       <Navbar activeSection={activeSection} onNavigate={handleNavigate} />
-      <div className="glow1"></div>
-
-      <div className="w-full">
-        <main>
-          {/* Full-Width Hero Section */}
+      <main>
+        <div className="hero-frame">
           <Hero />
-
-          {/* Split-Screen Dual Column Layout */}
-          <div className="split-layout-container">
-            {/* Left Column: Sticky Navigator & Scrollspy */}
-            <StickyNav
-              activeSection={activeSection}
-              onNavigate={handleNavigate}
-            />
-
-            {/* Right Column: Scrolling Content Feed */}
-            <div className="content-feed">
-              <Projects />
-              <Skills />
-              <Experience />
-              <Education />
-              <Activities />
-              <Contact />
-            </div>
-          </div>
-        </main>
-      </div>
-
-      <div className="glow2"></div>
+        </div>
+        <Projects />
+        <Skills />
+        <Experience />
+        <Education />
+        <Activities />
+        <Contact />
+      </main>
       <Footer />
     </>
   );
